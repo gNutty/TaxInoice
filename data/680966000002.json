@@ -1,0 +1,45 @@
+[
+  {
+    "ET_INVOICE_HDR": [
+      {
+        "TAX_REGISTER_TYPE": "01",
+        "E_TAX_PARTICIPATE": "Y",
+        "COMPANY": "100403",
+        "OPERATION_CODE": "ชื่อสาขา 00003",
+        "COM_TAX_ID": "0105519004951",
+        "DOC_NUMBER": "680966000002",
+        "DOC_DATE": "25681211 00:00:00",
+        "CV_CODE": "1400001",
+        "BILL_NAME": "บจก.ไดนามิคทรานสปอร์ต",
+        "CV_SHORT_NAME": "สำนักงานใหญ่",
+        "TAX_ID": "0105532115191",
+        "CV_SEQ": "00000",
+        "BILL_ADDRESS1": "3 อาคาร ซี.พี.ทาวเวอร์ 2 (ฟอร์จูนทาวน์) ชั้น19 โซน C ,D2 ถ.รัชดาภิเษก แขวงดินแดง เขตดินแดง กรุงเทพฯ 10400",
+        "COM_NAME_LOCAL": "บริษัท แอ๊ดว้านซ์ทรานสปอร์ต จำกัด",
+        "COM_ADDRESS1": "61/2  ม.2  ต.ธารเกษม  อ.พระพุทธบาท  จ.สระบุรี  18120",
+        "NETT_AMT": 15858.04,
+        "TAX_AMT": 1037.44,
+        "TOTAL_NETT": 14820.6,
+        "GROSS_AMT": 15858.04,
+        "REMARK_TEXT1": "680966000002",
+        "PRINT_FORM_TEMPLATE": "3",
+        "REF_DOC_NUMBER": "680961000422",
+        "REF_DOC_DATE": "25681201 0",
+        "TRN_NAME": "ลดหนี้-ราคา,ปริมาณ,น้ำหนักผิด",
+        "REF_DOC_AMT": 15858.04,
+        "RIGHT_AMT": 0
+      }
+    ],
+    "ET_INVOICE_DTL": [
+      {
+        "COMPANY": "100403",
+        "DOC_NUMBER": "680966000002",
+        "EXT_NUMBER": 1,
+        "PRODUCT_NAME": "น้ำมันดีเซล(AT)",
+        "COSTPRICE_QTY": 506.0,
+        "GROSS_PRODUCT": 31.34,
+        "TOTAL_NET_PRODUCT": 15858.04
+      }
+    ]
+  }
+]

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @font-face {
+            font-family: 'Sarabun';
+            src: url('{{ fonts_dir }}/Sarabun-Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Sarabun';
+            src: url('{{ fonts_dir }}/Sarabun-Bold.ttf') format('truetype');
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        @page {
+            size: A4;
+            margin: 10mm 12mm 10mm 12mm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', 'TH Sarabun New', 'Tahoma', sans-serif;
+            font-size: 14px;
+            color: #000;
+            line-height: 1.3;
+        }
+
+        .page {
+            width: 100%;
+            position: relative;
+        }
+
+        /* Top Header Container */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .header-left {
+            width: 60%;
+        }
+
+        .header-right {
+            width: 38%;
+            text-align: right;
+        }
+
+        .company-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .company-address {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .doc-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            white-space: nowrap;
+        }
+
+        .doc-info-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .doc-info-table td {
+            padding: 2px 0;
+            vertical-align: top;
+        }
+
+        .label-bold {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* Customer Section */
+        .customer-section {
+            width: 100%;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .customer-row {
+            display: flex;
+            margin-bottom: 0px;
+        }
+
+        .customer-label {
+            font-weight: bold;
+            min-width: 100px;
+        }
+
+        .customer-value {
+            flex: 1;
+        }
+
+        /* Items Table */
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 0;
+        }
+
+        .items-table th {
+            border: 1px solid #000;
+            padding: 5px;
+            text-align: center;
+            background-color: #f0f0f0;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .items-table td {
+            border-left: 1px solid #000;
+            border-right: 1px solid #000;
+            padding: 4px 8px;
+            font-size: 14px;
+            height: 25px;
+        }
+
+        .no-bottom-border tr td {
+            border-bottom: none;
+        }
+
+        .items-table tr.last-row td {
+            border-bottom: 1px solid #000;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+
+        /* Summary Section */
+        .summary-container {
+            width: 100%;
+            display: flex;
+            border: 1px solid #000;
+            border-top: none;
+        }
+
+        .baht-text-container {
+            flex: 1;
+            padding: 10px 10px 25px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid #000;
+        }
+
+        .totals-table {
+            width: 280px;
+            border-collapse: collapse;
+        }
+
+        .totals-table td {
+            padding: 4px 8px;
+            border-bottom: 1px solid #000;
+            vertical-align: middle;
+        }
+
+        .totals-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        .footer-section {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .sign-box {
+            text-align: center;
+            width: 250px;
+        }
+
+        .sign-line {
+            border-bottom: 1px dotted #000;
+            margin-bottom: 5px;
+            height: 40px;
+        }
+
+        .page-number {
+            text-align: right;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <!-- Header -->
+        <div class="header-container">
+            <div class="header-left">
+                <div class="company-name">{{ hdr.COM_NAME_LOCAL }}</div>
+                <div class="company-address">{{ hdr.COM_ADDRESS1 }}</div>
+                <div class="company-address">
+                    <span class="label-bold">เลขประจำตัวผู้เสียภาษี</span> {{ hdr.COM_TAX_ID }}
+                    <span class="label-bold" style="margin-left: 10px;">{{ hdr.OPERATION_CODE }}</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="doc-title">ใบเพิ่มหนี้(ขาย)/ใบกำกับภาษี</div>
+                <table class="doc-info-table">
+                    <tr>
+                        <td class="label-bold">เลขที่ :</td>
+                        <td>{{ hdr.DOC_NUMBER }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-bold">วันที่ :</td>
+                        <td>{{ doc_date }}</td>
+                    </tr>
+                </table>
+                <div class="page-number">หน้าที่ 1/1</div>
+            </div>
+        </div>
+
+        <!-- Customer Section -->
+        <div class="customer-section">
+            <div class="customer-row">
+                <div class="customer-label">รหัสลูกค้า :</div>
+                <div class="customer-value">{{ hdr.CV_CODE }}</div>
+            </div>
+            <div class="customer-row">
+                <div class="customer-label">ชื่อลูกค้า :</div>
+                <div class="customer-value">{{ hdr.BILL_NAME }}</div>
+            </div>
+            <div class="customer-row">
+                <div class="customer-label">ที่อยู่ลูกค้า :</div>
+                <div class="customer-value">{{ hdr.BILL_ADDRESS1 }}</div>
+            </div>
+            <div class="customer-row">
+                <div class="customer-label">เลขประจำตัวผู้เสียภาษี :&nbsp;&nbsp;</div>
+                <div class="customer-value">{{ hdr.TAX_ID }} <span class="label-bold" style="margin-left: 10px;">สาขาที่
+                        {{ hdr.CV_SEQ }}</span></div>
+            </div>
+            <div class="customer-row" style="margin-top: 5px;">
+                <div class="customer-label">อ้างอิง :</div>
+                <div class="customer-value">ใบกำกับภาษีเลขที่ {{ hdr.REF_DOC_NUMBER }} <span class="label-bold"
+                        style="margin-left: 20px;">วันที่</span> {{ ref_doc_date }}</div>
+            </div>
+        </div>
+
+        <!-- Items Table -->
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th style="width: 8%;">ลำดับ</th>
+                    <th style="width: 52%;">รายการ</th>
+                    <th style="width: 10%;">จำนวน</th>
+                    <th style="width: 15%;">ราคาต่อหน่วย (บาท)</th>
+                    <th style="width: 15%;">จำนวนเงิน (บาท)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in dtl %}
+                <tr {% if loop.last and dtl|length>= max_rows %}class="last-row"{% endif %}>
+                    <td class="text-center">{{ item.EXT_NUMBER }}</td>
+                    <td class="text-left">{{ item.PRODUCT_NAME }}</td>
+                    <td class="text-right">{{ "{:,.2f}".format(item.COSTPRICE_QTY) }}</td>
+                    <td class="text-right">{{ "{:,.3f}".format(item.GROSS_PRODUCT) }}</td>
+                    <td class="text-right">{{ "{:,.2f}".format(item.TOTAL_NET_PRODUCT) }}</td>
+                </tr>
+                {% endfor %}
+                {% for i in range(dtl|length, max_rows) %}
+                <tr {% if i==max_rows - 1 %}class="last-row" {% endif %}>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Summary Section -->
+        <div class="summary-container">
+            <div class="baht-text-container">
+                <div style="margin-bottom: 5px;"><span class="label-bold">สาเหตุ:</span> {{ hdr.TRN_NAME }}</div>
+                <div><span class="label-bold">จำนวนเงิน (ตัวอักษร):</span> {{ baht_text }}</div>
+            </div>
+            <div class="totals-section">
+                <table class="totals-table">
+                    <tr>
+                        <td class="label-bold">จำนวนเงินรวม</td>
+                        <td class="text-right">{{ "{:,.2f}".format(hdr.GROSS_AMT) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-bold">จำนวนเงินตามใบกำกับภาษีเดิม</td>
+                        <td class="text-right">{{ "{:,.2f}".format(hdr.REF_DOC_AMT) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-bold">จำนวนเงินที่ถูกต้อง</td>
+                        <td class="text-right">{{ "{:,.2f}".format(hdr.RIGHT_AMT) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-bold">จำนวนผลต่างก่อนภาษีมูลค่าเพิ่ม</td>
+                        <td class="text-right">{{ "{:,.2f}".format(hdr.TOTAL_NETT) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-bold">ภาษีมูลค่าเพิ่ม</td>
+                        <td class="text-right">{{ "{:,.2f}".format(hdr.TAX_AMT) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-bold">จำนวนเงินรวมทั้งสิ้น</td>
+                        <td class="text-right"><strong>{{
+                                "{:,.2f}".format(hdr.GROSS_AMT) }}</strong></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-section">
+            <div class="sign-box">
+                <div class="sign-line"></div>
+                <div>ผู้จัดทำ</div>
+            </div>
+            <div class="sign-box">
+                <div class="sign-line"></div>
+                <div>ผู้รับมอบอำนาจ</div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
